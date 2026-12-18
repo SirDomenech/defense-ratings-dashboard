@@ -2,7 +2,7 @@
 
 Interactive dashboard of the SkillCorner Analytics Cup 2.0 entry by Lluis Navarro and Miguel Domenech. It rates the defenders of the show in the direct pick-and-roll, role by role, from the framework in `marco_teorico.md`. Data: SkillCorner Open Data, 10 ACB 2025-26 games, 615 show actions.
 
-**This repository holds the anonymous version.** Players are `Player 001...`, teams `Team A...` and court positions are removed. The named version is internal and is not stored here.
+**Two versions are published.** `index.html` (the GitHub Pages site) shows player and team names as they appear in the SkillCorner Open Data. `anonymous.html` is the same dashboard with players as `Player 001...` and teams as `Team A...`. The CSV files in `data/` are the anonymous version.
 
 ## What it shows
 1. **Header**: logos of Last Number Data, PySport and SkillCorner, and five headline metrics: show actions (615), share of actions with a first failure by one of the five roles, players rated, and the first-failure rate of the ball defender going over and going under.
@@ -15,7 +15,7 @@ Interactive dashboard of the SkillCorner Analytics Cup 2.0 entry by Lluis Navarr
 
 ## How to open it
 - **Online:** open the GitHub Pages site of this repository (Settings → Pages shows its address).
-- **Offline:** download `index.html`. It is a single file with the data inside and needs no account: open it in a browser.
+- **Offline:** download `index.html` (named) or `anonymous.html`. It is a single file with the data inside and needs no account: open it in a browser.
 - `source/source_claude_runtime.html` and `data/` are the source of the version built on Claude, kept for reference.
 
 ## Definitions
@@ -39,7 +39,8 @@ Interactive dashboard of the SkillCorner Analytics Cup 2.0 entry by Lluis Navarr
 ## Files
 | Path | What it is |
 |---|---|
-| `index.html` | The dashboard as a single standalone file (HTML, CSS, JavaScript, logos and data embedded). |
+| `index.html` | The dashboard with player and team names, as a single standalone file (HTML, CSS, JavaScript, logos and data embedded). |
+| `anonymous.html` | The same dashboard, anonymised. |
 | `source/source_claude_runtime.html` | Page source for a Claude Data-type artifact (uses `dash.data`, `dash.calc`, `dash.draw`); it renders inside that artifact, not as a standalone file. |
 | `data/ratings.csv` | One row per player and role with 5+ actions: actions, first failures, rate, 95 % Wilson interval, role average, adjusted rate, rating, sample. |
 | `data/roles.csv` | One row per role: actions, first failures, rate, share. |
