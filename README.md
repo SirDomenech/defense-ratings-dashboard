@@ -1,6 +1,6 @@
 # Defense ratings by role (dashboard)
 
-Dashboard of the entry. It rates the defenders of the show in the direct pick-and-roll, role by role, from the framework in `marco_teorico.md`. Data: SkillCorner Open Data, 10 ACB 2025-26 games, 615 show actions.
+Interactive dashboard of the SkillCorner Analytics Cup 2.0 entry by Lluis Navarro and Miguel Domenech. It rates the defenders of the show in the direct pick-and-roll, role by role, from the framework in `marco_teorico.md`. Data: SkillCorner Open Data, 10 ACB 2025-26 games, 615 show actions.
 
 **This repository holds the anonymous version.** Players are `Player 001...`, teams `Team A...` and court positions are removed. The named version is internal and is not stored here.
 
@@ -14,8 +14,9 @@ Dashboard of the entry. It rates the defenders of the show in the direct pick-an
 7. **Compare players** tab: up to three players side by side, with a rating-by-role matrix.
 
 ## How to open it
-- **Official version:** `dashboard/defense_ratings/page/index.html`. A single file with the data inside and no account needed. Download it and open it in a browser, or serve it with GitHub Pages or any static host.
-- `page/source_claude_runtime.html` and `data/` are the source of the version built on Claude, kept for reference.
+- **Online:** open the GitHub Pages site of this repository (Settings → Pages shows its address).
+- **Offline:** download `index.html`. It is a single file with the data inside and needs no account: open it in a browser.
+- `source/source_claude_runtime.html` and `data/` are the source of the version built on Claude, kept for reference.
 
 ## Definitions
 | Term | Definition |
@@ -38,13 +39,15 @@ Dashboard of the entry. It rates the defenders of the show in the direct pick-an
 ## Files
 | Path | What it is |
 |---|---|
-| `page/index.html` | Page source (HTML, CSS and JavaScript, logos embedded). It uses the `dash` runtime of a Claude Data-type artifact (`dash.data`, `dash.calc`, `dash.draw`), so it renders inside that artifact, not as a standalone file. |
+| `index.html` | The dashboard as a single standalone file (HTML, CSS, JavaScript, logos and data embedded). |
+| `source/source_claude_runtime.html` | Page source for a Claude Data-type artifact (uses `dash.data`, `dash.calc`, `dash.draw`); it renders inside that artifact, not as a standalone file. |
 | `data/ratings.csv` | One row per player and role with 5+ actions: actions, first failures, rate, 95 % Wilson interval, role average, adjusted rate, rating, sample. |
 | `data/roles.csv` | One row per role: actions, first failures, rate, share. |
 | `data/coverage.csv` | One row per player, role and coverage: picks defended, show actions, first failures. |
 | `data/cases.csv` | One row per player, role and action: whether he failed first, the motive (English) and the outcome. |
 
 ## Rebuild the data
+The analysis code is in the main entry repository (`framework_analysis/build_dashboard_data.py`). Command, run from that repository:
 ```
 python framework_analysis/build_dashboard_data.py \
   --res framework_analysis \
@@ -55,4 +58,4 @@ python framework_analysis/build_dashboard_data.py \
 `ratings.csv`, `roles.csv` and `coverage.csv` are rebuilt exactly. `cases.csv` was produced once in the working session (the Spanish motives of `primer_motivo` translated to English, 8 outcome labels) and is shipped as is. Without `--anonymous` the script writes names, teams and positions: keep that output out of the repository.
 
 ## Publish
-Upload `page/index.html` as the page of a Claude Data-type artifact and the four CSV files as its datasets (`ratings`, `roles`, `coverage`, `cases`). The page expects those four dataset ids and the columns above.
+Upload `source/source_claude_runtime.html` as the page of a Claude Data-type artifact and the four CSV files as its datasets (`ratings`, `roles`, `coverage`, `cases`). The page expects those four dataset ids and the columns above.
